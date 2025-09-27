@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Novels</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Merriweather', serif;
+      transition: background 0.5s, color 0.5s;
+      margin: 0;
+    }
+
+    body.shrine {
+      background: url('images/shrine-bg.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+    body.impostor {
+      background: url('images/Love.jpeg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+      transition: background 0.5s;
+    }
+    body.impostor .overlay {
+      background: rgba(100, 0, 200, 0.3);
+    }
+
+    .hero {
+      text-align: center;
+      margin: 20px auto;
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+    }
+
+    .tab-bar {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 2000;
+    }
+    .tab {
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      width: 70px;
+      height: 70px;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: width 0.3s;
+      white-space: nowrap;
+      font-size: 1.1rem;
+      backdrop-filter: blur(6px);
+    }
+    .tab span {
+      display: none;
+      margin-left: 8px;
+    }
+    .tab:hover {
+      width: 240px;
+      justify-content: flex-start;
+      padding-left: 10px;
+    }
+    .tab:hover span {
+      display: inline;
+    }
+
+    .main-container {
+      margin-left: 70px;
+      padding: 20px;
+    }
+
+    .doc-card {
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 15px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    iframe {
+      width: 100%;
+      height: 65vh;
+      border: none;
+      border-radius: 8px;
+    }
+
+    iframe {
+    scrollbar-width: thin; 
+    scrollbar-color: #c00 #2a2a2a; 
+    }
+
+    iframe::-webkit-scrollbar {
+    width: 10px;
+    }
+    iframe::-webkit-scrollbar-track {
+    background: #2a2a2a;
+    border-radius: 5px;
+    }
+    iframe::-webkit-scrollbar-thumb {
+    background: #c00;
+    border-radius: 5px;
+    }
+    iframe::-webkit-scrollbar-thumb:hover {
+    background: #f33;  
+    }
+
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .btn-pagination {
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-weight: 500;
+      transition: all 0.3s;
+      border: none;
+    }
+
+    body.shrine .btn-pagination {
+      background: rgba(200,0,0,0.6);
+      color: white;
+    }
+    body.shrine .btn-pagination.active,
+    body.shrine .btn-pagination:hover {
+      background: rgba(200,0,0,0.9);
+    }
+
+    body.impostor .btn-pagination {
+      background: rgba(255, 200, 255, 0.7);
+      color: #2a2a2a;
+    }
+    body.impostor .btn-pagination.active,
+    body.impostor .btn-pagination:hover {
+      background: rgba(240, 180, 250, 1);
+      color: #000;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body class="shrine">
+
+  <div class="overlay"></div>
+
+  <div class="tab-bar">
+    <div class="tab" onclick="switchNovel('shrine')">
+      <i class="fa-solid fa-cross"></i><span>Shrine: Silent Hope</span>
+    </div>
+    <div class="tab" onclick="switchNovel('impostor')">
+      <i class="fa-solid fa-heart"></i><span>Impostor's Love</span>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="hero">
+      <h1 id="novelTitle">Shrine: Silent Hope</h1>
+      <p id="novelSubtitle">A Romance Horror Story</p>
+    </div>
+
+    <div class="doc-card">
+      <div class="pagination-container" id="pagination"></div>
+      <iframe id="docFrame" src=""></iframe>
+    </div>
+  </div>
+
+  <script>
+    const docs = {
+      shrine: [
+        "https://docs.google.com/document/d/e/2PACX-1vQ_DzRVf1qZjo1JYyUTd-NdnbC-ohg2IF4ZcRzs4bEnYKtUQ6oDMoY23v6awetiidXYFpsDuNbZAAZ1/pub?embedded=true"
+      ],
+      impostor: [
+        "https://docs.google.com/document/d/e/2PACX-1vSqBOgsUADerYfK3GaqYx1966NkqK_5cAWnWtPSFz9oYM39jgiM7rawMBG0E5OzH8efQFS3Brej7_Fo/pub?embedded=true",
+        "https://docs.google.com/document/d/e/2PACX-1vR56vt-CC-yF1_J9r3P8KmQVzkTknTPjMfqrijoBwERRUMxOAgbqJixxDIlYaGUgKT5dyqsZhcyG234/pub?embedded=true",
+        "https://docs.google.com/document/d/e/2PACX-1vSUIKjXAnf-IDg6gHvP161oCBbmWrY14eTR32UigaTg1BnlplpgJk4Wt_sSttxegKXTAaspzACLddAs/pub?embedded=true",
+        "https://docs.google.com/document/d/e/2PACX-1vQW1sAZbJZ2VFn9Yj5tN7pxHv5r0UbVh6UHOz9qhp_iBh2gE_zjhd7RFYpOUzAzYtnIlIOefhL720Ex/pub?embedded=true",
+        "https://docs.google.com/document/d/e/2PACX-1vSrX8lQs6M6F4oQNYiOcRna15oPIz2M5CeCgZpvwn6Cuvaehetv87A2xHG5HXMuN6AJRhNUoNVkg0fR/pub?embedded=true",
+        "https://docs.google.com/document/d/e/2PACX-1vQI6TpCeHYDpz2OJJycCq7MZACIbz5-Vtnivd176EL_RRCGNoDI7VJ_3Ttyf4wBLTByKDLrFtKHRVvY/pub?embedded=true"
+      ]
+    };
+
+    const titles = {
+      shrine: { name: "Shrine: Silent Hope", subtitle: "A Romance Horror Story" },
+      impostor: { name: "Impostor's Love", subtitle: "A Fantasy Romance Story" }
+    };
+
+    let currentNovel = "shrine";
+    let currentChapter = 0;
+
+    function switchNovel(novel) {
+      currentNovel = novel;
+      document.body.className = novel;
+      document.getElementById("novelTitle").innerText = titles[novel].name;
+      document.getElementById("novelSubtitle").innerText = titles[novel].subtitle;
+      loadPagination();
+      loadChapter(0);
+    }
+
+    function loadPagination() {
+      const pagDiv = document.getElementById("pagination");
+      pagDiv.innerHTML = "";
+      docs[currentNovel].forEach((link, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = `Chapter ${index + 1}`;
+        btn.className = "btn btn-pagination";
+        if (index === currentChapter) btn.classList.add("active");
+        btn.onclick = () => loadChapter(index);
+        pagDiv.appendChild(btn);
+      });
+    }
+
+    function loadChapter(chapterIndex) {
+      currentChapter = chapterIndex;
+      document.getElementById("docFrame").src = docs[currentNovel][chapterIndex];
+      loadPagination();
+    }
+
+    switchNovel("shrine");
+  </script>
+</body>
+</html>
